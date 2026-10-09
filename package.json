@@ -1,0 +1,43 @@
+{
+  "name": "@oneminutelogs/next",
+  "version": "1.0.0",
+  "description": "A lithweight npm package for working with one minute logs.",
+  "keywords": [
+    "logs",
+    "one-minute-stack",
+    "structured-logging",
+    "monitoring",
+    "observability",
+    "audit",
+    "security"
+  ],
+  "homepage": "https://github.com/SwammickBiswas/oneminutelogs-next#readme",
+  "bugs": {
+    "url": "git+https://github.com/SwammickBiswas/oneminutelogs-next/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SwammickBiswas/oneminutelogs-next.git"
+  },
+  "license": "ISC",
+  "author": "OneMinute Stack",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "prepare": "npm run clean & npm run build"
+  },
+  "dependencies": {
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "ts-node": "10.9.2",
+    "typescript": "7.0.2"
+  }
+}
