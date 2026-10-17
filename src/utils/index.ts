@@ -1,5 +1,6 @@
 import { getEnvConfig } from "../configs/index.js";
 import { LoggerConfig, LogPayload } from "../types/index.js";
+import { randomUUID } from "node:crypto";
 
 export class OMLTransport {
   private baseUrl!: string;

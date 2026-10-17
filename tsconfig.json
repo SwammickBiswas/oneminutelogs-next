@@ -1,13 +1,16 @@
 {
   "compilerOptions": {
     "outDir" : "dist",
+    "strict": true,
     "rootDir": "src",
     "types": ["node"],
-    "module": "nodenext",
-    "target": "es2020",
-    "moduleResolution": "nodenext",
+    "module": "esnext",
+    "target": "es2022",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
+    "skipLibCheck": true,
     "declaration": true
   },
-  "include": ["src"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["dist", "node_modules"]
 }
