@@ -16,7 +16,7 @@ export function createLogger(config: LoggerConfig) {
       metrics,
       timestamps,
       appName,
-      enviornment,
+      environment,
     } = payload;
     const finalPayload: LogPayload = {
       type,
@@ -29,9 +29,9 @@ export function createLogger(config: LoggerConfig) {
       metrics,
       timestamps,
       appName: appName || config.appName || "default",
-      enviornment:
-        enviornment ||
-        config.enviornment ||
+      environment:
+        environment ||
+        config.environment ||
         process.env.NODE_ENV ||
         "development",
     };
@@ -47,7 +47,7 @@ export function createLogger(config: LoggerConfig) {
     metric: createTypeMethod("metric"),
     audit: createTypeMethod("audit"),
     warning: createTypeMethod("warning"),
-    // get: (filters?: Record<string, any>) => transport.get(filters),
-    // stream: (filters?: Record<string, any>) => transport.get(filters),
+    get: (filters?: Record<string, any>) => transport.get(filters),
+    stream: (filters?: Record<string, any>) => transport.stream(filters),
   };
 }

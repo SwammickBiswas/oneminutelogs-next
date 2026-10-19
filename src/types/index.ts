@@ -7,7 +7,7 @@ export type LogLevel = "info" | "warn" | "error";
 export interface LoggerConfig {
   apiKey: string;
   appName?: string;
-  enviornment?: string;
+  environment?: string;
 }
 export interface LogPayload {
   type: LogType;
@@ -22,7 +22,7 @@ export interface LogPayload {
   timestamps?: LogTimestamps;
   ingested_at?: number;
   appName?: string;
-  enviornment?: string;
+  environment?: string;
 }
 
 export type LogType =
