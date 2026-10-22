@@ -1,5 +1,5 @@
 import { LoggerConfig, LogPayload, LogType } from "../types/index.js";
-import { OMLTransport } from "../utils/index.js";
+import { OMLTransport, VerifyWebhookOptions } from "../utils/index.js";
 
 export function createLogger(config: LoggerConfig) {
   const transport = new OMLTransport(config);
@@ -48,6 +48,8 @@ export function createLogger(config: LoggerConfig) {
     audit: createTypeMethod("audit"),
     warning: createTypeMethod("warning"),
     get: (filters?: Record<string, any>) => transport.get(filters),
+    verifyWebhook: (options: VerifyWebhookOptions) =>
+      transport.verifyWebhook(options),
     stream: (filters?: Record<string, any>) => transport.stream(filters),
   };
 }

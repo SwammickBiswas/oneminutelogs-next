@@ -1,5 +1,14 @@
 import { getEnvConfig } from "../configs/index.js";
 import { LoggerConfig, LogPayload } from "../types/index.js";
+export interface LogRequestOptions {
+  authToken?: string;
+}
+
+export interface VerifyWebhookOptions {
+  signature: string;
+  timestamp: string;
+  body: unknown;
+}
 
 export class OMLTransport {
   private baseUrl: string;
@@ -96,6 +105,26 @@ export class OMLTransport {
       );
     }
     return response.json();
+  }
+
+  async verifyWebhook({ signature, timestamp, body }: VerifyWebhookOptions) {
+    const response = await fetch(`${this.baseUrl}/alerts/verify-webhook`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": this.apiKey,
+      },
+      body: JSON.stringify({
+        signature,
+        timestamp,
+        body,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.message);
+    }
+    return result;
   }
 
   stream(filters?: Record<string, string>): {
